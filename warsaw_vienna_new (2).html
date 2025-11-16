@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Warsaw Vienna — v3</title>
+  <style>
+    body{
+      margin:0;
+      font-family: Inter, system-ui, sans-serif;
+      background:#FFFACD;
+      padding:24px;
+    }
+    .container{max-width:900px;margin:auto;background:white;padding:24px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.1); position:relative;}
+    h1{margin-top:0}
+    .question{margin-bottom:20px;padding:16px;background:#fafafa;border-radius:12px}
+    input{padding:8px 10px;border-radius:8px;border:1px solid #ddd;width:60%}
+    button{padding:8px 14px;border:0;border-radius:8px;background:#c7547a;color:white;cursor:pointer}
+
+    /* hidden items style */
+    .hidden-item{
+      position:absolute;
+      font-size:24px;
+      cursor:pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hidden-item:hover{transform:scale(1.2); opacity:0.8;}
+
+    #final-message{
+      display:none;
+      margin-top:15px;
+      font-size:18px;
+      color:#1e3a5f;
+      font-weight:600;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Мини-вопросы</h1>
+
+    <div class="question">
+      <b>1) Небольшая шутка: как бы ты назвал(а) поезд, который везёт комплименты?</b><br><br>
+      <input type="text" placeholder="Ответ..." /> <button>Проверить</button>
+    </div>
+
+    <div class="question">
+      <b>2) Какой город может быть 'почти романтичным', если он в названии содержит 'love'?</b><br><br>
+      <input type="text" placeholder="Ответ..." /> <button>Проверить</button>
+    </div>
+
+    <div class="question">
+      <b>3) Маленькое утреннее удовольствие, горячее и бодрящее. Что это?</b><br><br>
+      <input type="text" placeholder="Ответ..." /> <button>Проверить</button>
+    </div>
+
+    <!-- HIDDEN ITEMS -->
+    <div id="item-coffee" class="hidden-item" style="top:50px; left:10%;">☕</div>
+    <div id="item-train" class="hidden-item" style="top:120px; left:30%;">🚆</div>
+    <div id="item-cabo" class="hidden-item" style="top:60px; left:60%;">🌊 Cabo da Roca</div>
+    <div id="item-antalya" class="hidden-item" style="top:200px; left:20%;">🌴 Antalya</div>
+    <div id="item-date" class="hidden-item" style="top:180px; left:70%;">📅 08/03</div>
+
+    <!-- FINAL BUTTON -->
+    <div style="text-align:center; margin-top:30px;">
+      <button id="final-btn" style="padding:10px 18px; border-radius:10px; background:#1e3a5f; color:white; border:none; cursor:pointer; font-size:16px;">Показать финальное сообщение</button>
+      <div id="final-message">You inspire me to do good deeds.<br>When will we see each other again?</div>
+    </div>
+
+  </div>
+
+  <script>
+    // скрытие элементов при клике
+    const items = ['item-coffee','item-train','item-cabo','item-antalya','item-date'];
+    items.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', ()=>{
+        el.style.display='none';
+      });
+    });
+
+    // показ финального сообщения при клике на кнопку
+    document.getElementById('final-btn').onclick = () => {
+      document.getElementById('final-message').style.display = 'block';
+    };
+  </script>
+</body>
+</html>
